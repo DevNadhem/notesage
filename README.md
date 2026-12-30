@@ -1,5 +1,7 @@
 # NoteSage
 
+![Tests](https://github.com/DevNadhem/notesage/actions/workflows/tests.yml/badge.svg)
+
 Ask questions about your own notes and get answers with citations. Upload PDF,
 text or Markdown files, and NoteSage retrieves the relevant passages and has a
 local language model answer from them, or tells you it couldn't find the answer.
