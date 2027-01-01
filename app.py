@@ -8,7 +8,12 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 from notesage.answer import answer_question  # noqa: E402
 from notesage.embeddings import Embedder  # noqa: E402
 from notesage.llm import LLMError, OllamaClient  # noqa: E402
-from notesage.service import NoteSageError, build_index_from_uploads  # noqa: E402
+from notesage.service import (  # noqa: E402
+    NoteSageError,
+    build_index_from_uploads,
+    load_saved_index,
+    save_index,
+)
 
 st.set_page_config(page_title="NoteSage", page_icon="📝")
 st.title("📝 NoteSage")
@@ -48,10 +53,18 @@ with st.sidebar:
                 st.error(str(exc))
             else:
                 st.session_state["index"] = index
+                save_index(index)
                 st.session_state["messages"] = []
                 st.success(f"Indexed {len(index)} chunks from {len(uploads)} file(s).")
                 for note in skipped:
                     st.warning(note)
+
+if "index" not in st.session_state:
+    saved = load_saved_index()
+    if saved is not None:
+        st.session_state["index"] = saved
+        st.session_state["messages"] = []
+        st.sidebar.info(f"Loaded your saved index ({len(saved)} chunks). Upload files and rebuild to replace it.")
 
 if "index" not in st.session_state:
     st.info("Upload your notes in the sidebar and click **Build index** to start.")
