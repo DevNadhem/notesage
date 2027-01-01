@@ -1,11 +1,22 @@
 # Changelog
 
-## [Unreleased] - Sprint 4: UI and polish
+## [1.1.0] - Full version, part 1
+### Added
+- GitHub Actions CI running the fast tests on every push and pull request, with a status badge in the README
+- The app saves the index to `data/app_index` after building and reloads it on startup, so a page refresh no longer forces a rebuild
+
+## [1.0.0] - Sprint 4: UI and polish (MVP)
 ### Added
 - Streamlit app: upload notes, build an index, chat with cited answers
 - Service layer that builds an index from uploaded files and reports skipped or unreadable ones
 - Ollama health check: the app shows whether the server is running and the model is installed, with the exact command to fix it
 - Empty questions are rejected and oversized uploads (over 20 MB) are skipped with a message
+- Prompt rule for paraphrased questions (small models can still be literal; see README)
+- README with architecture, setup, troubleshooting and limitations; roadmap document
+
+### Known issues
+- Questions that mix answerable and unanswerable topics return "not found" (#28)
+- Small local models can be literal about synonyms (#30)
 
 ## [0.3.0] - Sprint 3: Generation
 ### Added

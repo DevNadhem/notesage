@@ -47,3 +47,18 @@ def build_index_from_uploads(files, embedder, chunk_size=300, overlap=50):
     if not chunks:
         raise NoteSageError("No readable text was found. " + "; ".join(skipped))
     return VectorIndex.build(chunks, embedder), skipped
+
+DEFAULT_INDEX_DIR = Path("data") / "app_index"
+
+
+def save_index(index, directory=DEFAULT_INDEX_DIR):
+    """Save the index so it survives page reloads and restarts."""
+    index.save(directory)
+
+
+def load_saved_index(directory=DEFAULT_INDEX_DIR):
+    """Return the saved index, or None if there isn't one (or it is unreadable)."""
+    try:
+        return VectorIndex.load(directory)
+    except (FileNotFoundError, ValueError, RuntimeError):
+        return None
