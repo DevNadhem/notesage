@@ -1,14 +1,12 @@
+import numpy as np
+import pytest
+
 from notesage.service import (
     NoteSageError,
     build_index_from_uploads,
     load_saved_index,
     save_index,
 )
-
-import numpy as np
-import pytest
-
-from notesage.service import NoteSageError, build_index_from_uploads
 
 
 class FakeEmbedder:
@@ -55,6 +53,7 @@ def test_oversized_file_is_skipped(monkeypatch):
     monkeypatch.setattr("notesage.service.MAX_FILE_MB", 0)
     with pytest.raises(NoteSageError, match="larger than"):
         build_index_from_uploads([("big.txt", b"some text")], FakeEmbedder())
+        
 
 def test_save_and_load_round_trip(tmp_path):
     index, _ = build_index_from_uploads([("a.txt", b"hello notes " * 10)], FakeEmbedder())
